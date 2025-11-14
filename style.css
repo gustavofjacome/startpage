@@ -148,3 +148,47 @@ ul.purple:hover {
   height: 100%;
   z-index: -1;
 }
+
+.search-container {
+  margin-bottom: 20px;
+  margin-top: -10px;
+}
+
+.search-container form {
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  font-family: 'Iosevka';
+  font-size: 18px;
+  background-color: #111111;
+  color: #FEFFFA;
+  border: 1px solid #232328;
+  padding: 8px 12px;
+  border-radius: 5px 0 0 5px;
+  width: 300px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-input:focus {
+  border-color: #0972D6;
+}
+
+.search-button {
+  font-family: 'Iosevka';
+  font-size: 18px;
+  background-color: #0972D6;
+  color: #FEFFFA;
+  border: 1px solid #0972D6;
+  padding: 8px 12px;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.search-button:hover {
+  background-color: #0a8fff;
+  border-color: #0a8fff;
+}
