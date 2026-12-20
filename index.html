@@ -1,75 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-	<meta charset="utf-8">
-	<link rel="icon" type="image/x-icon" href="assets/favicon.svg">
-	<link rel="stylesheet" href="style.css">
-	<title>~</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>~ / startpage</title>
 </head>
-
 <body>
-	<div class="main">
-		<div id="data-wrapper">
-			<span>
-				<h1>Olá, <span id="flair">Gustavo</span></h1>
-				<br>
-			</span>
+  <canvas id="canvas" aria-hidden="true"></canvas>
 
-			<div class="search-container">
-				<form action="https://www.google.com/search" method="get" target="_blank">
-					<input type="text" name="q" placeholder="Pesquisar no Google..." class="search-input">
-					<button type="submit" class="search-button">Pesquisar</button>
-				</form>
-			</div>
-			
-			<nav>
-				<ul class="blue">
-					<a class="nav-title">| Social |</a>
-					<li><a href="https://web.whatsapp.com/">WhatsApp</a></li>
-					<li><a href="https://www.youtube.com/">YouTube</a></li>
-					<li><a href="https://www.reddit.com/">Reddit</a></li>
-					<li><a href="https://www.x.com/">X</a></li>
-					<li><a href="https://www.instagram.com/">Instagram</a></li>
-					<li><a href="https://www.linkedin.com/feed/">Linkedinr</a></li>
-				</ul>
-				<ul class="red">
-					<a class="nav-title">| Faculdade |</a>
-					<li><a href="https://classroom.google.com/u/4/">Classroom</a></li>
-					<li><a href="https://suap.ifrn.edu.br/">SUAP</a></li>
-					<li><a href="https://codeforces.com/">Codeforces</a></li>
-					<li><a href="https://portal.ifrn.edu.br/campus/natalcentral/">IFRN</a></li>
-					<li><a href="https://mail.google.com/mail/u/1/#inbox">Gmail</a></li>
-				</ul>
-				<ul class="green">
-					<a class="nav-title">| Stream |</a>
-					<li><a href="https://www.youtube.com/">YouTube</a></li>
-					<li><a href="https://www.twitch.tv/">Twitch</a></li>
-					<li><a href="https://kick.com/">Kick</a></li>
-				</ul>
-				<ul class="yellow"><a class="nav-title">| AI |</a>
-					<li><a href="httpsa://claude.ai/new">Claude</a></li>
-					<li><a href="https://chat.deepseek.com/">Deepseek</a></li>
-					<li><a href="https://chatgpt.com/">ChatGPT</a></li>
-					<li><a href="https://gemini.google.com/app">Gemini</a></li>
-				</ul>
-				<ul class="purple">
-					<a class="nav-title">| Outros |</a>
-					<li><a href="https://www.last.fm/user/GutzIron">Last.fm</a></li>
-					<li><a href="https://github.com/">Github</a></li>
-					<li><a href="https://letterboxd.com/Gustavo_Jacome/">Letterboxd</a></li>
-					<li><a href="https://mail.proton.me/u/1/inbox">Proton Mail</a></li>
-					<li><a href="https://mail.tutanota.com/mail/ORX4tR2-1J-9">Tuta</a></li>
-					<li><a href="https://excalidraw.com/">Excalidraw</a></li>
-					
-				</ul>
-			</nav>
-			<div id="codes"></div>
-		</div>
-		<div id="slideshow">
-		</div>
-	</div>
-	<canvas id="canvas"></canvas>
-	<script src="script.js"></script>
+  <main class="shell" role="main">
+    <section class="panel-left">
+      <header class="topbar">
+        <div class="greeting-block">
+          <p class="prompt-line">
+            <span class="prompt-symbol">~</span>
+            <span class="prompt-sep">/</span>
+            <span id="clock-date" class="clock-date">carregando...</span>
+          </p>
+          <h1 class="greeting">
+            <span id="greeting-text">Olá</span>, <span id="flair">Gustavo</span><span class="cursor" aria-hidden="true">_</span>
+          </h1>
+        </div>
+
+        <div class="topbar-right">
+          <div id="clock-time" class="clock-time" aria-label="Horário atual">00:00:00</div>
+          <div class="icon-actions">
+            <button id="btn-shortcuts" class="icon-btn" type="button" title="Atalhos de teclado (?)" aria-label="Atalhos de teclado">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </button>
+            <button id="btn-settings" class="icon-btn" type="button" title="Personalizar aparência" aria-label="Personalizar aparência">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="search-section">
+        <form id="search-form" class="search-form" autocomplete="off">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="text"
+            class="search-input"
+            placeholder="Pesquisar no Google... (ou use !yt, !gh, !aur, !r)"
+            aria-label="Pesquisar na web"
+            autofocus
+          >
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="submit" class="search-submit">Buscar</button>
+        </form>
+
+        <div id="engine-bar" class="engine-bar" role="tablist" aria-label="Motor de busca"></div>
+      </div>
+
+      <div class="tabs-bar">
+        <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorias de favoritos"></div>
+        <div class="filter-wrap">
+          <input
+            id="bookmark-filter"
+            type="text"
+            class="filter-input"
+            placeholder="Filtrar links..."
+            aria-label="Filtrar favoritos"
+          >
+        </div>
+      </div>
+
+      <nav id="bookmarks-grid" class="bookmarks-grid" aria-label="Links favoritos"></nav>
+    </section>
+
+    <aside class="panel-right" aria-label="Galeria animada">
+      <div id="slideshow" class="slideshow" title="Clique ou use a roda do mouse para trocar a arte">
+        <img id="slide-img-a" class="slide-img is-active" alt="Arte em pixel art por Waneella">
+        <img id="slide-img-b" class="slide-img" alt="Arte em pixel art por Waneella">
+        <div class="slide-overlay">
+          <div class="slide-controls">
+            <button id="slide-prev" class="slide-btn" type="button" title="Arte anterior ([)" aria-label="Arte anterior">←</button>
+            <button id="slide-rand" class="slide-btn" type="button" title="Arte aleatória (r)" aria-label="Arte aleatória">✦</button>
+            <button id="slide-next" class="slide-btn" type="button" title="Próxima arte (])" aria-label="Próxima arte">→</button>
+          </div>
+          <span id="slide-counter" class="slide-counter">01 / 33</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal de Configurações -->
+  <div id="modal-settings" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-header">
+        <h2 id="settings-title">Personalização</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label class="setting-label">Cor de destaque</label>
+          <div id="accent-picker" class="accent-picker"></div>
+        </div>
+        <div class="setting-row setting-toggle">
+          <div>
+            <span class="setting-label">Partículas no fundo</span>
+            <p class="setting-desc">Animação leve de constelação no plano de fundo</p>
+          </div>
+          <input id="toggle-particles" type="checkbox" class="switch" checked>
+        </div>
+        <div class="setting-row setting-toggle">
+          <div>
+            <span class="setting-label">Abrir links em nova aba</span>
+            <p class="setting-desc">Desative para abrir direto na aba atual</p>
+          </div>
+          <input id="toggle-newtab" type="checkbox" class="switch">
+        </div>
+        <div class="setting-row">
+          <label class="setting-label" for="input-username">Nome exibido</label>
+          <input id="input-username" type="text" class="text-input" maxlength="24" placeholder="Seu nome">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="setting-hint">Edite links facilmente em <code>config.js</code></span>
+        <button id="btn-reset-settings" class="btn-secondary" type="button">Restaurar padrão</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Atalhos -->
+  <div id="modal-shortcuts" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+      <div class="modal-header">
+        <h2 id="shortcuts-title">Atalhos de Teclado</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body shortcuts-list">
+        <div class="shortcut-item"><kbd>/</kbd><span>Focar barra de pesquisa</span></div>
+        <div class="shortcut-item"><kbd>f</kbd><span>Filtrar seus links favoritos</span></div>
+        <div class="shortcut-item"><kbd>1</kbd> / <kbd>2</kbd><span>Alternar entre abas de favoritos</span></div>
+        <div class="shortcut-item"><kbd>[</kbd> / <kbd>]</kbd><span>Arte anterior / próxima arte</span></div>
+        <div class="shortcut-item"><kbd>r</kbd><span>Escolher arte aleatória</span></div>
+        <div class="shortcut-item"><kbd>!</kbd><span>Bangs na busca: <code>!g</code> <code>!yt</code> <code>!gh</code> <code>!aur</code> <code>!r</code> <code>!ddg</code></span></div>
+        <div class="shortcut-item"><kbd>Esc</kbd><span>Limpar campo ou fechar janela</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
 </body>
-
 </html>
