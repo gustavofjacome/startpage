@@ -5,118 +5,205 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
-  <title>~ / startpage</title>
+  <title>~</title>
 </head>
 <body>
-  <canvas id="canvas" aria-hidden="true"></canvas>
+  <div class="desktop">
+    <!-- Barra Superior (estilo Waybar / statusline) -->
+    <header class="statusbar">
+      <div class="status-left">
+        <span class="brand-tilde">~</span>
+        <span class="greeting-inline">
+          <span id="greeting-text">Olá</span>, <strong id="user-name">Gustavo</strong>
+        </span>
+      </div>
 
-  <main class="shell" role="main">
-    <section class="panel-left">
-      <header class="topbar">
-        <div class="greeting-block">
-          <p class="prompt-line">
-            <span class="prompt-symbol">~</span>
-            <span class="prompt-sep">/</span>
-            <span id="clock-date" class="clock-date">carregando...</span>
-          </p>
-          <h1 class="greeting">
-            <span id="greeting-text">Olá</span>, <span id="flair">Gustavo</span><span class="cursor" aria-hidden="true">_</span>
-          </h1>
+      <form id="search-form" class="cmd-search" autocomplete="off">
+        <button id="engine-badge" class="engine-badge" type="button" title="Clique para alternar buscador ou digite !yt, !gh, !aur, !r">
+          google
+        </button>
+        <input
+          id="search-input"
+          class="cmd-input"
+          type="text"
+          placeholder="pesquisar ou !mdn !yt !gh !aur !arch !r ..."
+          aria-label="Pesquisar na web"
+          autofocus
+        >
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+      </form>
+
+      <div class="status-right">
+        <div class="pomodoro-widget" title="Pomodoro: clique no tempo para iniciar/pausar">
+          <button id="pomo-toggle" class="status-btn pomo-btn" type="button">
+            <span id="pomo-dot" class="pomo-dot" aria-hidden="true"></span>
+            <span id="pomo-time">25:00</span>
+          </button>
+          <button id="pomo-reset" class="status-btn status-icon" type="button" title="Resetar timer" aria-label="Resetar timer" hidden>↺</button>
         </div>
 
-        <div class="topbar-right">
-          <div id="clock-time" class="clock-time" aria-label="Horário atual">00:00:00</div>
-          <div class="icon-actions">
-            <button id="btn-shortcuts" class="icon-btn" type="button" title="Atalhos de teclado (?)" aria-label="Atalhos de teclado">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-            </button>
-            <button id="btn-settings" class="icon-btn" type="button" title="Personalizar aparência" aria-label="Personalizar aparência">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-              </svg>
-            </button>
+        <button id="btn-theme" class="status-btn" type="button" title="Trocar paleta de cores">
+          Kanagawa
+        </button>
+        <button id="btn-shortcuts" class="status-btn status-icon" type="button" title="Atalhos (?)" aria-label="Atalhos">?</button>
+        <button id="btn-settings" class="status-btn status-icon" type="button" title="Configurações" aria-label="Configurações">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Grade Principal (Tiling Bento 3 colunas) -->
+    <main class="workspace">
+      <!-- Coluna 1: Acesso Rápido + Explorador de Pastas -->
+      <section class="col-links">
+        <div class="tile tile-pinned">
+          <div class="tile-head pinned-head">
+            <div class="pinned-title-group">
+              <span class="tile-label">acesso rápido</span>
+              <span id="pinned-edit-hint" class="pinned-hint" hidden>arraste ou use ‹ › para reordenar</span>
+            </div>
+            <div class="pinned-tools">
+              <button id="btn-add-pinned" class="mini-btn" type="button" title="Adicionar ao acesso rápido" hidden>+ novo</button>
+              <button id="btn-edit-pinned" class="mini-btn" type="button" title="Editar e reordenar acesso rápido">editar</button>
+            </div>
+          </div>
+
+          <form id="pinned-form" class="inline-add-form" hidden>
+            <input id="pinned-name-input" class="mini-input" type="text" placeholder="Nome (ex: MDN)" required>
+            <input id="pinned-url-input" class="mini-input" type="text" placeholder="URL (ex: developer.mozilla.org)" required>
+            <button id="pinned-save-btn" class="mini-btn is-primary" type="submit">salvar</button>
+            <button id="btn-cancel-pinned" class="mini-btn" type="button">✕</button>
+          </form>
+
+          <div id="pinned-grid" class="pinned-grid"></div>
+        </div>
+
+        <div class="tile tile-explorer">
+          <div class="tile-head explorer-head">
+            <div class="explorer-title-group">
+              <span class="tile-label">pastas</span>
+              <span id="active-folder-path" class="folder-path">~/faculdade</span>
+            </div>
+            <div class="explorer-tools">
+              <input
+                id="bookmark-filter"
+                class="mini-input"
+                type="text"
+                placeholder="filtrar (f)..."
+                aria-label="Filtrar favoritos em todas as pastas"
+              >
+              <button id="btn-add-link" class="mini-btn" type="button" title="Adicionar link nesta pasta">+ link</button>
+            </div>
+          </div>
+
+          <!-- Formulário inline para adicionar link na pasta atual -->
+          <form id="add-link-form" class="inline-add-form" hidden>
+            <input id="new-link-name" class="mini-input" type="text" placeholder="Nome (ex: Docs)" required>
+            <input id="new-link-url" class="mini-input" type="text" placeholder="URL (ex: devdocs.io)" required>
+            <button class="mini-btn is-primary" type="submit">salvar</button>
+            <button id="btn-cancel-link" class="mini-btn" type="button">✕</button>
+          </form>
+
+          <div class="explorer-body">
+            <nav id="folder-rail" class="folder-rail" aria-label="Pastas de favoritos"></nav>
+            <div id="folder-content" class="folder-content" aria-live="polite"></div>
           </div>
         </div>
-      </header>
+      </section>
 
-      <div class="search-section">
-        <form id="search-form" class="search-form" autocomplete="off">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
-          <input
-            id="search-input"
-            type="text"
-            class="search-input"
-            placeholder="Pesquisar no Google... (ou use !yt, !gh, !aur, !r)"
-            aria-label="Pesquisar na web"
-            autofocus
-          >
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <button type="submit" class="search-submit">Buscar</button>
-        </form>
-
-        <div id="engine-bar" class="engine-bar" role="tablist" aria-label="Motor de busca"></div>
-      </div>
-
-      <div class="tabs-bar">
-        <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorias de favoritos"></div>
-        <div class="filter-wrap">
-          <input
-            id="bookmark-filter"
-            type="text"
-            class="filter-input"
-            placeholder="Filtrar links..."
-            aria-label="Filtrar favoritos"
-          >
-        </div>
-      </div>
-
-      <nav id="bookmarks-grid" class="bookmarks-grid" aria-label="Links favoritos"></nav>
-    </section>
-
-    <aside class="panel-right" aria-label="Galeria animada">
-      <div id="slideshow" class="slideshow" title="Clique ou use a roda do mouse para trocar a arte">
-        <img id="slide-img-a" class="slide-img is-active" alt="Arte em pixel art por Waneella">
-        <img id="slide-img-b" class="slide-img" alt="Arte em pixel art por Waneella">
-        <div class="slide-overlay">
-          <div class="slide-controls">
-            <button id="slide-prev" class="slide-btn" type="button" title="Arte anterior ([)" aria-label="Arte anterior">←</button>
-            <button id="slide-rand" class="slide-btn" type="button" title="Arte aleatória (r)" aria-label="Arte aleatória">✦</button>
-            <button id="slide-next" class="slide-btn" type="button" title="Próxima arte (])" aria-label="Próxima arte">→</button>
+      <!-- Coluna 2: Relógio + Calendário Interativo + Gerenciador de Tarefas -->
+      <section class="col-productivity">
+        <div class="tile tile-clock">
+          <div class="clock-main">
+            <span id="clock-hm" class="clock-hm">00:00</span>
+            <span id="clock-s" class="clock-s">00</span>
           </div>
-          <span id="slide-counter" class="slide-counter">01 / 33</span>
+          <div id="clock-date" class="clock-date">carregando...</div>
         </div>
-      </div>
-    </aside>
-  </main>
+
+        <section class="tile tile-calendar" aria-label="Calendário">
+          <div class="tile-head cal-head">
+            <button id="cal-prev" class="cal-nav" type="button" aria-label="Mês anterior">‹</button>
+            <button id="cal-title" class="cal-title" type="button" title="Voltar para hoje">Dezembro 2026</button>
+            <button id="cal-next" class="cal-nav" type="button" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+          </div>
+          <div id="cal-days" class="cal-days"></div>
+        </section>
+
+        <section class="tile tile-tasks" aria-label="Gerenciador de tarefas">
+          <div class="tile-head tasks-head">
+            <div class="tasks-title-wrap">
+              <span class="tile-label">tarefas</span>
+              <span id="task-date-chip" class="date-chip" hidden>
+                <span id="task-date-label"></span>
+                <button id="task-date-clear" type="button" aria-label="Mostrar todas as datas">×</button>
+              </span>
+            </div>
+            <span id="tasks-count" class="tile-meta">0 pendentes</span>
+          </div>
+
+          <form id="task-form" class="task-form" autocomplete="off">
+            <div class="task-input-row">
+              <input
+                id="task-input"
+                class="task-input"
+                type="text"
+                placeholder="+ nova tarefa (t)..."
+                aria-label="Adicionar nova tarefa"
+              >
+              <button class="task-add-btn" type="submit" aria-label="Adicionar tarefa">+</button>
+            </div>
+            <div class="task-date-bar">
+              <input
+                id="task-date-input"
+                class="task-date-input"
+                type="date"
+                title="Escolher data para a tarefa"
+                aria-label="Data da tarefa"
+              >
+              <button type="button" class="date-preset-btn" data-date-preset="today">hoje</button>
+              <button type="button" class="date-preset-btn" data-date-preset="tomorrow">amanhã</button>
+              <button type="button" class="date-preset-btn" data-date-preset="clear" title="Sem data">✕</button>
+            </div>
+          </form>
+
+          <ul id="task-list" class="task-list"></ul>
+
+          <div class="tasks-footer">
+            <div class="tasks-filters">
+              <button class="filter-tab is-active" type="button" data-task-filter="pending">pendentes</button>
+              <button class="filter-tab" type="button" data-task-filter="all">todas</button>
+            </div>
+            <button id="btn-clear-done" class="text-btn" type="button">limpar feitas</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- Coluna 3: Galeria Waneella (pura, sem controles, troca automática) -->
+      <aside class="tile tile-art" aria-label="Arte animada por Waneella">
+        <img id="slide-img-a" class="slide-img is-active" alt="Pixel art por Waneella">
+        <img id="slide-img-b" class="slide-img" alt="Pixel art por Waneella">
+      </aside>
+    </main>
+  </div>
 
   <!-- Modal de Configurações -->
   <div id="modal-settings" class="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <div class="modal-header">
-        <h2 id="settings-title">Personalização</h2>
+        <h2 id="settings-title">configurações</h2>
         <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
       </div>
       <div class="modal-body">
         <div class="setting-row">
-          <label class="setting-label">Cor de destaque</label>
-          <div id="accent-picker" class="accent-picker"></div>
-        </div>
-        <div class="setting-row setting-toggle">
-          <div>
-            <span class="setting-label">Partículas no fundo</span>
-            <p class="setting-desc">Animação leve de constelação no plano de fundo</p>
-          </div>
-          <input id="toggle-particles" type="checkbox" class="switch" checked>
+          <label class="setting-label">Tema</label>
+          <div id="theme-picker" class="theme-picker"></div>
         </div>
         <div class="setting-row setting-toggle">
           <div>
@@ -127,12 +214,21 @@
         </div>
         <div class="setting-row">
           <label class="setting-label" for="input-username">Nome exibido</label>
-          <input id="input-username" type="text" class="text-input" maxlength="24" placeholder="Seu nome">
+          <input id="input-username" type="text" class="modal-input" maxlength="24" placeholder="Gustavo">
+        </div>
+        <div class="setting-row">
+          <label class="setting-label" for="select-interval">Troca automática da arte</label>
+          <select id="select-interval" class="modal-input">
+            <option value="20000">A cada 20 segundos</option>
+            <option value="45000">A cada 45 segundos</option>
+            <option value="90000">A cada 1m30</option>
+            <option value="180000">A cada 3 minutos</option>
+          </select>
         </div>
       </div>
       <div class="modal-footer">
-        <span class="setting-hint">Edite links facilmente em <code>config.js</code></span>
-        <button id="btn-reset-settings" class="btn-secondary" type="button">Restaurar padrão</button>
+        <button id="btn-reset-links" class="mini-btn" type="button">restaurar pastas padrão</button>
+        <button id="btn-reset-settings" class="mini-btn" type="button">resetar tudo</button>
       </div>
     </div>
   </div>
@@ -141,16 +237,16 @@
   <div id="modal-shortcuts" class="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
       <div class="modal-header">
-        <h2 id="shortcuts-title">Atalhos de Teclado</h2>
+        <h2 id="shortcuts-title">atalhos</h2>
         <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
       </div>
       <div class="modal-body shortcuts-list">
         <div class="shortcut-item"><kbd>/</kbd><span>Focar barra de pesquisa</span></div>
-        <div class="shortcut-item"><kbd>f</kbd><span>Filtrar seus links favoritos</span></div>
-        <div class="shortcut-item"><kbd>1</kbd> / <kbd>2</kbd><span>Alternar entre abas de favoritos</span></div>
-        <div class="shortcut-item"><kbd>[</kbd> / <kbd>]</kbd><span>Arte anterior / próxima arte</span></div>
-        <div class="shortcut-item"><kbd>r</kbd><span>Escolher arte aleatória</span></div>
-        <div class="shortcut-item"><kbd>!</kbd><span>Bangs na busca: <code>!g</code> <code>!yt</code> <code>!gh</code> <code>!aur</code> <code>!r</code> <code>!ddg</code></span></div>
+        <div class="shortcut-item"><kbd>f</kbd><span>Filtrar links em todas as pastas</span></div>
+        <div class="shortcut-item"><kbd>t</kbd><span>Adicionar nova tarefa</span></div>
+        <div class="shortcut-item"><kbd>1</kbd>–<kbd>9</kbd><span>Abrir pasta correspondente</span></div>
+        <div class="shortcut-item"><kbd>p</kbd><span>Iniciar / pausar Pomodoro</span></div>
+        <div class="shortcut-item"><kbd>!</kbd><span>Bangs: <code>!g</code> <code>!mdn</code> <code>!yt</code> <code>!gh</code> <code>!aur</code> <code>!arch</code> <code>!r</code> <code>!ddg</code></span></div>
         <div class="shortcut-item"><kbd>Esc</kbd><span>Limpar campo ou fechar janela</span></div>
       </div>
     </div>
